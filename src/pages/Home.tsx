@@ -249,14 +249,12 @@ export default function Home() {
           </div>
 
           <div className="mt-16 text-center">
-            <a
-              href={BOOKSY_URL}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/book"
               className="inline-block bg-white text-black px-8 py-3 uppercase text-sm font-bold tracking-widest hover:bg-gray-200 transition-all duration-300"
             >
               Book Appointment
-            </a>
+            </Link>
           </div>
         </div>
       </section>
