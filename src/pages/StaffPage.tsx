@@ -101,7 +101,7 @@ export default function StaffPage() {
 
               <div className="mt-12 pt-8 border-t border-white/10 text-center">
                 <Link
-                  to="/book"
+                  to={`/book?barber=${encodeURIComponent(staff.name)}`}
                   className="inline-block w-full bg-white text-black px-8 py-5 uppercase text-sm font-bold tracking-[0.2em] hover:bg-gray-200 transition-all duration-300 shadow-lg hover:shadow-white/10 transform hover:-translate-y-0.5"
                 >
                   Book Appointment with {staff.name}

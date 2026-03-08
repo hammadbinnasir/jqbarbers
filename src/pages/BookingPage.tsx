@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Scissors, Calendar as CalendarIcon, User, CheckCircle2, ChevronRight, ChevronLeft } from 'lucide-react';
 import { staffMembers } from '../data/staff';
 
@@ -25,11 +25,14 @@ const availableDates = generateDates();
 const availableTimes = ['10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '1:00 PM', '1:30 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
 
 export default function BookingPage() {
+    const [searchParams] = useSearchParams();
+    const preselectedBarber = searchParams.get('barber');
+
     const [currentStep, setCurrentStep] = useState(0);
 
     // Form State
     const [selectedService, setSelectedService] = useState('');
-    const [selectedBarber, setSelectedBarber] = useState('');
+    const [selectedBarber, setSelectedBarber] = useState(preselectedBarber || '');
     const [selectedDate, setSelectedDate] = useState<Date | null>(null);
     const [selectedTime, setSelectedTime] = useState('');
     const [details, setDetails] = useState({ name: '', email: '', phone: '' });
@@ -46,13 +49,23 @@ export default function BookingPage() {
 
     const nextStep = () => {
         if (isStepValid() && currentStep < steps.length) {
-            setCurrentStep(s => s + 1);
+            if (currentStep === 0 && preselectedBarber) {
+                // Automatically skip the Barber Selection logic
+                setCurrentStep(2);
+            } else {
+                setCurrentStep(s => s + 1);
+            }
         }
     };
 
     const prevStep = () => {
         if (currentStep > 0) {
-            setCurrentStep(s => s - 1);
+            if (currentStep === 2 && preselectedBarber) {
+                // Skip back over the Barber Selection logic back to Service
+                setCurrentStep(0);
+            } else {
+                setCurrentStep(s => s - 1);
+            }
         }
     };
 
