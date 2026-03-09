@@ -25,8 +25,8 @@ export default function Footer() {
             <h4 className="text-white text-sm font-bold uppercase tracking-widest mb-6">Location</h4>
             <ul className="space-y-4">
               <li className="flex items-start space-x-3 text-gray-400">
-                <MapPin className="w-5 h-5 text-white mt-0.5" />
-                <span>Jewellery Quarter, Birmingham</span>
+                <MapPin className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                <span>Unit 6, 166 Warstone Lane, Jewellery Quarter, Birmingham B18 6NN</span>
               </li>
             </ul>
           </div>

@@ -423,6 +423,92 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Map & Location Section */}
+      <section id="location" className="relative bg-neutral-950 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center py-16 px-4"
+          >
+            <h2 className="text-gray-400 text-sm uppercase tracking-[0.2em] mb-3">Visit Us</h2>
+            <h3 className="text-4xl md:text-5xl font-bold text-white">Find Us</h3>
+          </motion.div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-5">
+          {/* Info Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-2 bg-neutral-900 p-10 md:p-14 flex flex-col justify-center border-t border-white/5 lg:border-t-0 lg:border-r lg:border-white/5"
+          >
+            <div className="space-y-8">
+              <div>
+                <h4 className="text-white text-xs font-bold uppercase tracking-[0.3em] mb-4 flex items-center">
+                  <span className="w-6 h-[1px] bg-white/30 mr-3"></span>
+                  Address
+                </h4>
+                <p className="text-gray-300 text-lg leading-relaxed">
+                  Unit 6, 166 Warstone Lane<br />
+                  Jewellery Quarter<br />
+                  Birmingham B18 6NN<br />
+                  United Kingdom
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-white text-xs font-bold uppercase tracking-[0.3em] mb-4 flex items-center">
+                  <span className="w-6 h-[1px] bg-white/30 mr-3"></span>
+                  Opening Hours
+                </h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li className="flex justify-between">
+                    <span>Monday – Saturday</span>
+                    <span className="text-white font-medium">09:30 – 19:00</span>
+                  </li>
+                  <li className="flex justify-between">
+                    <span>Sunday</span>
+                    <span className="text-white font-medium">09:30 – 18:00</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pt-4">
+                <Link
+                  to="/book"
+                  className="inline-block w-full text-center bg-white text-black px-8 py-4 uppercase text-sm font-bold tracking-widest hover:bg-gray-200 transition-all duration-300"
+                >
+                  Book Your Visit
+                </Link>
+                <a
+                  href="https://www.google.com/maps/dir//Unit+6,+166+Warstone+Ln,+Birmingham+B18+6NN,+UK"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-block w-full text-center border border-white/20 text-white px-8 py-4 uppercase text-sm font-bold tracking-widest hover:bg-white/10 transition-all duration-300 mt-3"
+                >
+                  Get Directions
+                </a>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Map Embed */}
+          <div className="lg:col-span-3 h-[400px] lg:h-auto min-h-[450px] relative">
+            <iframe
+              title="JQ Barbers Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2430.0!2d-1.911!3d52.489!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4870bc8b1b6b2a5f%3A0x0!2sUnit%206%2C%20166%20Warstone%20Ln%2C%20Birmingham%20B18%206NN%2C%20UK!5e0!3m2!1sen!2suk!4v1709000000000"
+              className="absolute inset-0 w-full h-full border-0 grayscale contrast-125 opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
