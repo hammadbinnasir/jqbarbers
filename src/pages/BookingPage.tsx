@@ -68,6 +68,11 @@ export default function BookingPage() {
         }
     };
 
+    // Scroll to top when step changes for mobile-first experience
+    React.useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, [currentStep]);
+
     const nextStep = () => {
         if (isStepValid() && currentStep < steps.length) {
             if (currentStep === 0 && preselectedBarber) {
@@ -258,26 +263,35 @@ export default function BookingPage() {
                                         <h3 className="text-sm uppercase tracking-widest text-gray-400 mb-4 flex items-center">
                                             <Clock className="w-4 h-4 mr-2" /> Time
                                         </h3>
-                                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-                                            {availableTimes.map((time, idx) => {
-                                                const isPassed = selectedDate && isTimePassed(time, selectedDate);
-                                                return (
-                                                    <button
-                                                        key={idx}
-                                                        disabled={isPassed}
-                                                        onClick={() => setSelectedTime(time)}
-                                                        className={`py-3 px-2 border text-center font-bold text-sm transition-all duration-300 ${selectedTime === time
-                                                            ? 'bg-white text-black border-white'
-                                                            : isPassed
-                                                                ? 'border-white/5 text-gray-700 cursor-not-allowed opacity-30'
-                                                                : 'border-white/10 text-white hover:border-white/30 cursor-pointer'
-                                                            }`}
-                                                    >
-                                                        {time}
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
+
+                                        {availableTimes.filter(time => !isTimePassed(time, selectedDate)).length === 0 ? (
+                                            <div className="p-8 border border-white/10 bg-white/5 text-center">
+                                                <Clock className="w-12 h-12 text-gray-600 mx-auto mb-4 opacity-50" />
+                                                <p className="text-gray-400 font-medium">No more appointments left for today.</p>
+                                                <p className="text-sm text-gray-600 mt-1">Please select another date above.</p>
+                                            </div>
+                                        ) : (
+                                            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+                                                {availableTimes.map((time, idx) => {
+                                                    const isPassed = selectedDate && isTimePassed(time, selectedDate);
+                                                    return (
+                                                        <button
+                                                            key={idx}
+                                                            disabled={isPassed}
+                                                            onClick={() => setSelectedTime(time)}
+                                                            className={`py-3 px-2 border text-center font-bold text-sm transition-all duration-300 ${selectedTime === time
+                                                                ? 'bg-white text-black border-white'
+                                                                : isPassed
+                                                                    ? 'hidden' // Hide passed times to avoid confusion
+                                                                    : 'border-white/10 text-white hover:border-white/30 cursor-pointer'
+                                                                }`}
+                                                        >
+                                                            {time}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        )}
                                     </motion.div>
                                 )}
                             </motion.div>
