@@ -24,6 +24,27 @@ const generateDates = () => {
 const availableDates = generateDates();
 const availableTimes = ['10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '1:00 PM', '1:30 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
 
+const isTimePassed = (timeStr: string, selectedDate: Date) => {
+    const now = new Date();
+    const todayStr = now.toDateString();
+    const selectedDateStr = selectedDate.toDateString();
+
+    if (selectedDateStr !== todayStr) {
+        return false;
+    }
+
+    const [time, period] = timeStr.split(' ');
+    let [hours, minutes] = time.split(':').map(Number);
+
+    if (period === 'PM' && hours !== 12) hours += 12;
+    if (period === 'AM' && hours === 12) hours = 0;
+
+    const slotTime = new Date(now);
+    slotTime.setHours(hours, minutes, 0, 0);
+
+    return slotTime <= now;
+};
+
 export default function BookingPage() {
     const [searchParams] = useSearchParams();
     const preselectedBarber = searchParams.get('barber');
@@ -210,7 +231,10 @@ export default function BookingPage() {
                                             return (
                                                 <button
                                                     key={idx}
-                                                    onClick={() => setSelectedDate(date)}
+                                                    onClick={() => {
+                                                        setSelectedDate(date);
+                                                        setSelectedTime('');
+                                                    }}
                                                     className={`flex-shrink-0 w-20 h-24 flex flex-col items-center justify-center border transition-all duration-300 ${isSelected ? 'bg-white text-black border-white' : 'border-white/10 text-white hover:border-white/30'
                                                         }`}
                                                 >
@@ -235,16 +259,24 @@ export default function BookingPage() {
                                             <Clock className="w-4 h-4 mr-2" /> Time
                                         </h3>
                                         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-                                            {availableTimes.map((time, idx) => (
-                                                <button
-                                                    key={idx}
-                                                    onClick={() => setSelectedTime(time)}
-                                                    className={`py-3 px-2 border text-center font-bold text-sm transition-all duration-300 ${selectedTime === time ? 'bg-white text-black border-white' : 'border-white/10 text-white hover:border-white/30'
-                                                        }`}
-                                                >
-                                                    {time}
-                                                </button>
-                                            ))}
+                                            {availableTimes.map((time, idx) => {
+                                                const isPassed = selectedDate && isTimePassed(time, selectedDate);
+                                                return (
+                                                    <button
+                                                        key={idx}
+                                                        disabled={isPassed}
+                                                        onClick={() => setSelectedTime(time)}
+                                                        className={`py-3 px-2 border text-center font-bold text-sm transition-all duration-300 ${selectedTime === time
+                                                            ? 'bg-white text-black border-white'
+                                                            : isPassed
+                                                                ? 'border-white/5 text-gray-700 cursor-not-allowed opacity-30'
+                                                                : 'border-white/10 text-white hover:border-white/30 cursor-pointer'
+                                                            }`}
+                                                    >
+                                                        {time}
+                                                    </button>
+                                                );
+                                            })}
                                         </div>
                                     </motion.div>
                                 )}
